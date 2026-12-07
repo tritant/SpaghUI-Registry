@@ -1,0 +1,98 @@
+name: Submit a new pack
+description: Register your native SpaghUI custom nodes.
+title: '[Submit] '
+body:
+- type: markdown
+  attributes:
+    value: Complete the fields below. A pull request will be generated automatically.
+      A maintainer must approve and merge it before your pack appears in the catalog.
+      Your answers will be public. Do not include passwords or tokens.
+- type: input
+  id: pack-id
+  attributes:
+    label: Pack ID
+    description: A unique installation folder name (lowercase, up to 48 characters).
+      If your pack exports a single NODE, this must also be its technical node ID.
+    placeholder: alice_image_tools
+  validations:
+    required: true
+- type: input
+  id: pack-name
+  attributes:
+    label: Pack name
+    description: The name shown in the Manager.
+    placeholder: Alice Image Tools
+  validations:
+    required: true
+- type: input
+  id: repository
+  attributes:
+    label: GitHub repository
+    description: Your own public repository URL. A stable GitHub Release must exist.
+    placeholder: https://github.com/alice/image-tools
+  validations:
+    required: true
+- type: input
+  id: description
+  attributes:
+    label: Description
+    description: Describe what your pack does in one line (up to 500 characters).
+    placeholder: Image resizing and cropping tools.
+  validations:
+    required: true
+- type: dropdown
+  id: category
+  attributes:
+    label: Category
+    description: Select the main category.
+    options:
+    - Image
+    - Video
+    - Audio
+    - Text
+    - 3D
+    - Models
+    - Utilities
+    - Other
+  validations:
+    required: true
+- type: input
+  id: license
+  attributes:
+    label: License
+    description: Enter the actual license of your pack.
+    placeholder: MIT
+  validations:
+    required: true
+- type: input
+  id: min-version
+  attributes:
+    label: Minimum SpaghUI version
+    description: The oldest version you have tested.
+    placeholder: 0.1.3
+  validations:
+    required: true
+- type: textarea
+  id: nodes
+  attributes:
+    label: Nodes
+    description: 'One node per line: technical ID | Display name. For NODES, use the
+      exact mapping keys (case sensitive). For a single NODE, use the Pack ID.'
+    placeholder: 'alice_resize | Alice Resize
+
+      alice_crop | Alice Crop'
+  validations:
+    required: true
+- type: checkboxes
+  id: confirm
+  attributes:
+    label: Confirmations
+    description: Confirm all three statements. Organization-owned repositories require
+      maintainer review.
+    options:
+    - label: I own this GitHub repository.
+      required: true
+    - label: I have tested this pack with SpaghUI.
+      required: true
+    - label: I have published a stable release.
+      required: true

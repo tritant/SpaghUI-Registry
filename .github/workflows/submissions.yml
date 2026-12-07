@@ -1,0 +1,39 @@
+name: Process pack form
+on:
+  issues:
+    types: [opened, edited, reopened, closed]
+  workflow_dispatch:
+    inputs:
+      issue_number:
+        description: Issue number to reprocess
+        required: true
+        type: number
+permissions: {}
+concurrency:
+  group: registry-form-${{ github.event.issue.number || inputs.issue_number }}
+  cancel-in-progress: false
+jobs:
+  process:
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions:
+      contents: write
+      pull-requests: write
+      issues: write
+      statuses: write
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683 # v4.2.2
+        with:
+          ref: main
+          fetch-depth: 0
+      - name: Install trusted validation dependency
+        run: |
+          python3 -m venv "$RUNNER_TEMP/registry-venv"
+          "$RUNNER_TEMP/registry-venv/bin/python" -m pip install -r requirements-dev.txt
+      - name: Process issue and validate the generated PR
+        env:
+          GH_TOKEN: ${{ github.token }}
+          ISSUE_NUMBER: ${{ github.event.issue.number || inputs.issue_number }}
+        run: |
+          "$RUNNER_TEMP/registry-venv/bin/python" scripts/issue_submission.py issue "$ISSUE_NUMBER"

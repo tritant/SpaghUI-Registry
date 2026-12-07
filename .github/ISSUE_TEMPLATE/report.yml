@@ -1,0 +1,22 @@
+name: Report a pack
+description: Report a broken, suspicious or incorrect registry entry.
+title: '[Report] '
+body:
+- type: markdown
+  attributes:
+    value: For a sensitive security issue, contact a maintainer privately when possible.
+      Do not post secrets. For ordinary pack bugs, use the pack repository.
+- type: input
+  id: pack
+  attributes:
+    label: Pack ID or repository
+    description: Which registered pack is affected?
+  validations:
+    required: true
+- type: textarea
+  id: details
+  attributes:
+    label: What is wrong?
+    description: Describe the issue and provide public evidence if available.
+  validations:
+    required: true

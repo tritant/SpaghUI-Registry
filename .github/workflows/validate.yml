@@ -11,6 +11,8 @@ jobs:
     permissions:
       contents: read
       statuses: write
+      issues: read
+      pull-requests: read
     env:
       PR_NUMBER: ${{ github.event.pull_request.number }}
       HEAD_SHA: ${{ github.event.pull_request.head.sha }}
@@ -37,8 +39,10 @@ jobs:
           test "$(git rev-parse FETCH_HEAD)" = "$HEAD_SHA"
           test "$(git rev-parse HEAD)" = "$BASE_SHA"
       - name: Validate submission with base-branch code
+        env:
+          GH_TOKEN: ${{ github.token }}
         run: |
-          "$RUNNER_TEMP/registry-venv/bin/python" scripts/build_registry.py --base "$BASE_SHA" --head "$HEAD_SHA" --author "$PR_AUTHOR"
+          "$RUNNER_TEMP/registry-venv/bin/python" scripts/issue_submission.py validate-pr "$PR_NUMBER" "$BASE_SHA" "$HEAD_SHA" "$PR_AUTHOR"
       - name: Report result on PR head
         if: always()
         env:

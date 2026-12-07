@@ -1,28 +1,34 @@
 # SpaghUI Community Custom Nodes Registry
 
-A public, community-maintained index of native custom node packs for [SpaghUI](https://github.com/orion4d/SpaghUI). This registry is independent of the SpaghUI core repository.
+A public, community-maintained index of native custom node packs for [SpaghUI](https://github.com/orion4d/SpaghUI). This registry is independent of SpaghUI core.
 
-## Submit your custom nodes
+## Share your custom nodes
 
-Have a native SpaghUI pack on GitHub? Follow the [step-by-step submission guide](CONTRIBUTING.md). You can do everything in your browser. You only create or edit **your own pack's JSON file**; never edit a shared list.
+[**Submit your custom nodes →**](https://github.com/tritant/SpaghUI-Registry/issues/new?template=submit.yml)
+
+Have a public GitHub repository and a stable release? Fill in the form. No fork, JSON editing, terminal or manual pull request needed. Our automation checks the information and creates a pull request. A maintainer must review and merge it before publication.
+
+- [Update your pack information](https://github.com/tritant/SpaghUI-Registry/issues/new?template=update.yml)
+- [Report a pack](https://github.com/tritant/SpaghUI-Registry/issues/new?template=report.yml)
+- [Simple submission guide](CONTRIBUTING.md)
+
+New stable releases do not need a new registry submission. The planned Manager will detect them automatically.
 
 ## Catalog
 
 - Source entries: [`packs/`](packs/)
 - [Generated catalog](https://github.com/tritant/SpaghUI-Registry/blob/catalog/registry.json)
 - [JSON schema](schema.json)
-- Raw URL for the planned Manager: `https://raw.githubusercontent.com/tritant/SpaghUI-Registry/catalog/registry.json`
+- Raw URL: `https://raw.githubusercontent.com/tritant/SpaghUI-Registry/catalog/registry.json`
 
-The `catalog` branch is generated automatically after changes to `main`. It will exist after the first successful publication workflow. The catalog retains schema version 1 and starts empty. It contains metadata only: pack source code, releases, licenses, and support stay in each author's repository.
-
-The planned Manager will resolve stable GitHub Releases without requiring a registry PR for each new release. Registry integration, installation and updates in the Manager are still under development.
+The `catalog` branch is generated automatically after changes to `main`. The catalog retains schema version 1. It contains metadata only. Pack source, releases, licenses and support stay in each author's repository. Manager installation and updates are still in development.
 
 ## Validation and trust
 
-Each manifest is stored under `packs/<github-login>/<pack-id>.json`. Submission checks use the PR author's GitHub login, not the declared author field. A submission cannot change another owner's files or the registry tooling. Repository transfers, organization-owned repositories, removals and maintenance changes require separate maintainer review. See [maintainer setup](MAINTAINERS.md) for the necessary branch protection and review rules.
+Each manifest is stored under `packs/<github-login>/<pack-id>.json`. Form processing uses the issue author's authenticated GitHub identity, checks the public repository owner and latest stable release, and validates metadata and duplicates. It never downloads or executes pack code. Generated PRs are checked against the original issue and the trusted main branch. Direct PRs remain subject to the original ownership validator. Transfers, organization-owned repositories, removals and maintenance changes require separate maintainer review. See [maintainer setup](MAINTAINERS.md).
 
-The checks validate metadata, not pack source code, release availability, or real compatibility. Community packs run Python with the privileges of SpaghUI, not in a sandbox. Review and trust the source before installation. Report catalog problems here and pack bugs in the pack's own repository. For sensitive security reports, contact a maintainer privately when possible.
+Automatic checks do not certify code safety or compatibility. Community packs run Python with SpaghUI's privileges, not in a sandbox. Review and trust their code before installation. Report pack bugs in the pack's own repository. For sensitive security reports, contact a maintainer privately when possible.
 
 ## License
 
-Registry files and tooling are covered by this repository's MIT license. Listed packs retain their own licenses. Inclusion is not a security certification or an assertion of official SpaghUI support.
+Registry files and tooling are covered by this repository's MIT license. Listed packs retain their own licenses. Inclusion is not a security certification or official SpaghUI support.
