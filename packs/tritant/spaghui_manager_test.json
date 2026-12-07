@@ -1,0 +1,16 @@
+{
+  "id": "spaghui_manager_test",
+  "name": "SpaghUI Test Pack",
+  "author": "tritant",
+  "description": "Native test node for the SpaghUI Custom Nodes Manager.",
+  "repository": "https://github.com/tritant/SpaghUI-Test-Pack",
+  "category": "Utilities",
+  "license": "Mit",
+  "min_spaghui_version": "0.1.3",
+  "nodes": [
+    {
+      "id": "spaghui_manager_test",
+      "name": "Manager Test"
+    }
+  ]
+}
