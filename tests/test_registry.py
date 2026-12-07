@@ -4,6 +4,7 @@ from pathlib import Path
 import tempfile
 import unittest
 from scripts.validate_registry import read_json, validate
+from scripts.build_registry import local_packs, catalog
 
 ROOT = Path(__file__).resolve().parents[1]
 SCHEMA = read_json(ROOT / "schema.json")
@@ -95,4 +96,4 @@ class RegistryTests(unittest.TestCase):
             with self.assertRaises(ValueError): read_json(p)
 
     def test_actual_registry(self):
-        self.assertEqual(validate(read_json(ROOT / "registry.json"), SCHEMA), [])
+        self.assertEqual(validate(catalog(local_packs(ROOT), SCHEMA), SCHEMA), [])

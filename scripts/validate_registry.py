@@ -81,7 +81,7 @@ def check_text(value, label, errors):
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--registry", type=Path, default=ROOT / "registry.json")
+    parser.add_argument("--registry", type=Path, required=True, help="Generated catalog to validate; use build_registry.py for source manifests")
     parser.add_argument("--schema", type=Path, default=ROOT / "schema.json")
     args = parser.parse_args()
     try:
