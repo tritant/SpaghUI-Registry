@@ -2,6 +2,22 @@
   "schema_version": 1,
   "packs": [
     {
+      "id": "spaghui_comfy_converter",
+      "name": "SpaghUI Comfy Converter",
+      "author": "tritant",
+      "description": "Converts ComfyUI custom-node packs (ZIP or GitHub) into native SpaghUI packs and installs them. Original Python and JS run on a bridge runtime embedded in each converted pack.",
+      "repository": "https://github.com/tritant/SpaghUI-Comfy-Converter",
+      "category": "Utilities",
+      "license": "MIT",
+      "min_spaghui_version": "0.1.4",
+      "nodes": [
+        {
+          "id": "spaghui_comfy_converter",
+          "name": "ComfyUI Pack Converter"
+        }
+      ]
+    },
+    {
       "id": "spaghui_manager_test",
       "name": "SpaghUI Test Pack",
       "author": "tritant",
