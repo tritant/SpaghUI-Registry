@@ -16,6 +16,38 @@
           "name": "ComfyUI Pack Converter"
         }
       ]
+    },
+    {
+      "id": "spaghui_minimax_h3_extender",
+      "name": "MinMax H3 Extender",
+      "author": "tritant",
+      "description": "Generate long, continuous MiniMax H3 videos from multiple clips: clip-by-clip or full batch, Motion Context between clips (pictures and audio), Ref2VA and FL2VA references, automatic resolution, Refine, Auto Tone, Face Refine and projects. Native port of ComfyUI MiniMax H3 Extender.",
+      "repository": "https://github.com/tritant/spaghui_minimax_h3_extender",
+      "category": "Video",
+      "license": "Apache-2.0",
+      "min_spaghui_version": "0.1.5",
+      "nodes": [
+        {
+          "id": "h3_extender",
+          "name": "MiniMax H3 Extender"
+        },
+        {
+          "id": "h3_extender_final_decode",
+          "name": "MiniMax H3 Extender Final Decode / Preview"
+        },
+        {
+          "id": "h3_prompt_pack_bridge",
+          "name": "MiniMax H3 Prompt Pack Bridge"
+        },
+        {
+          "id": "h3_reference_pack_bridge",
+          "name": "MiniMax H3 Reference Pack Bridge"
+        },
+        {
+          "id": "h3_tail_from_latent",
+          "name": "MiniMax H3 Tail From Latent"
+        }
+      ]
     }
   ]
 }
