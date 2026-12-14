@@ -1,0 +1,20 @@
+{
+  "id": "spaghui_creaprompt",
+  "name": "CreaPrompt",
+  "author": "tritant",
+  "description": "Random prompts from the CreaPrompt categories (one CSV per category) or from collections, with an optional Qwen3-VL Enhancer that can use images, a video and a text. Multi Prompts turns one prompt per line into a list with one seed per prompt: the next nodes run once per prompt. Native port of ComfyUI CreaPrompt.",
+  "repository": "https://github.com/tritant/spaghui_creaprompt",
+  "category": "Text",
+  "license": "MIT",
+  "min_spaghui_version": "0.1.5",
+  "nodes": [
+    {
+      "id": "creaprompt_dynamic",
+      "name": "CreaPrompt Dynamic node"
+    },
+    {
+      "id": "creaprompt_multi_prompts",
+      "name": "CreaPrompt Multi Prompts"
+    }
+  ]
+}
