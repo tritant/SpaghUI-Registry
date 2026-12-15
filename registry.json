@@ -38,6 +38,38 @@
       ]
     },
     {
+      "id": "spaghui_custom_switch",
+      "name": "Custom Switch",
+      "author": "tritant",
+      "description": "Control large workflows without connections: tag nodes in their title ([[GROUP:TAG]]) and switch them on, off (bypass or mute) from an Orchestrator node, exclusively or several at once, or switch whole groups. Includes Automatic Image Switch. Native port of ComfyUI Custom Switch.",
+      "repository": "https://github.com/tritant/spaghui_custom_switch",
+      "category": "Utilities",
+      "license": "Apache-2.0",
+      "min_spaghui_version": "0.1.6",
+      "nodes": [
+        {
+          "id": "OrchestratorNodeToogle",
+          "name": "OrchestratorNode Bypass autoconfig"
+        },
+        {
+          "id": "OrchestratorNodeMuter",
+          "name": "OrchestratorNode Muter autoconfig"
+        },
+        {
+          "id": "OrchestratorNodeGroupBypasser",
+          "name": "Orchestrator Group Bypasser"
+        },
+        {
+          "id": "OrchestratorNodeGroupMuter",
+          "name": "Orchestrator Group Muter"
+        },
+        {
+          "id": "AutomaticImageSwitcher",
+          "name": "Automatic Image Switch (3 inputs)"
+        }
+      ]
+    },
+    {
       "id": "spaghui_minimax_h3_extender",
       "name": "MinMax H3 Extender",
       "author": "tritant",
