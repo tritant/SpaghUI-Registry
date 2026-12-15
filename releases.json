@@ -1,0 +1,39 @@
+{
+  "schema_version": 1,
+  "packs": {
+    "spaghui_comfy_converter": {
+      "latest": "2.0.6",
+      "versions": [
+        "2.0.6",
+        "2.0.5",
+        "2.0.4",
+        "2.0.3",
+        "2.0.1",
+        "2.0.0"
+      ]
+    },
+    "spaghui_creaprompt": {
+      "latest": "1.0.4",
+      "versions": [
+        "1.0.4"
+      ]
+    },
+    "spaghui_custom_switch": {
+      "latest": "1.0.0",
+      "versions": [
+        "1.0.0"
+      ]
+    },
+    "spaghui_minimax_h3_extender": {
+      "latest": "1.2.1",
+      "versions": [
+        "1.2.1",
+        "1.2.0",
+        "1.0.3",
+        "1.0.2",
+        "1.0.1",
+        "1.0.0"
+      ]
+    }
+  }
+}
