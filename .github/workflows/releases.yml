@@ -1,0 +1,51 @@
+name: Publish release list
+on:
+  schedule:
+    - cron: '17 * * * *'
+  workflow_dispatch:
+  workflow_run:
+    workflows: [Publish catalog]
+    types: [completed]
+permissions: {}
+concurrency:
+  group: publish-registry-catalog
+  cancel-in-progress: false
+jobs:
+  releases:
+    if: github.event_name != 'workflow_run' || github.event.workflow_run.conclusion == 'success'
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683 # v4.2.2
+        with:
+          ref: main
+          fetch-depth: 0
+      - name: Build release list
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          if ! git ls-remote --exit-code --heads origin refs/heads/catalog; then
+            echo 'No catalog yet.'
+            exit 0
+          fi
+          git fetch --no-tags origin refs/heads/catalog
+          git show FETCH_HEAD:registry.json > "$RUNNER_TEMP/registry.json"
+          git show FETCH_HEAD:releases.json > "$RUNNER_TEMP/previous.json" 2>/dev/null || true
+          python3 scripts/build_releases.py --catalog "$RUNNER_TEMP/registry.json" \
+            --previous "$RUNNER_TEMP/previous.json" --output "$RUNNER_TEMP/releases.json"
+      - name: Publish to catalog branch
+        run: |
+          test -f "$RUNNER_TEMP/releases.json" || exit 0
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git switch --detach FETCH_HEAD
+          cp "$RUNNER_TEMP/releases.json" releases.json
+          git add -- releases.json
+          if git diff --cached --quiet; then
+            echo 'Release list unchanged.'
+          else
+            git commit -m 'Publish release list'
+            git push origin HEAD:refs/heads/catalog
+          fi
