@@ -25,8 +25,9 @@
       ]
     },
     "spaghui_minimax_h3_extender": {
-      "latest": "1.2.5",
+      "latest": "1.2.6",
       "versions": [
+        "1.2.6",
         "1.2.5",
         "1.2.4",
         "1.2.1",
