@@ -14,6 +14,8 @@ Have a public GitHub repository and a stable release? Fill in the form. No fork,
 
 New stable releases do not need a new registry submission. The planned Manager will detect them automatically.
 
+Updates to already registered packs may take up to 24 hours to appear in the Manager due to GitHub Actions scheduling delays.
+
 ## Catalog
 
 - Source entries: [`packs/`](packs/)
