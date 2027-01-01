@@ -1,0 +1,20 @@
+{
+  "id": "photo_lab_suite_fd",
+  "name": "Photo Lab Suite FD",
+  "author": "Drouillpy",
+  "description": "Color management in one node (ICC profiles, 8/16/32-bit, exposure, curves, color balance, hue/saturation, live preview) and a Save Image node that keeps the ICC profile and bit depth.",
+  "repository": "https://github.com/Drouillpy/Photo_Lab_Suite_FD",
+  "category": "Image",
+  "license": "MIT",
+  "min_spaghui_version": "0.1.8",
+  "nodes": [
+    {
+      "id": "color_management_pro",
+      "name": "Color Management Pro"
+    },
+    {
+      "id": "save_image_custom",
+      "name": "Save Image ICC Keeper"
+    }
+  ]
+}
