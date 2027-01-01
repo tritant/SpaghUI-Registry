@@ -1,6 +1,12 @@
 {
   "schema_version": 1,
   "packs": {
+    "photo_lab_suite_fd": {
+      "latest": "v1.0.0",
+      "versions": [
+        "v1.0.0"
+      ]
+    },
     "spaghui_comfy_converter": {
       "latest": "2.0.6",
       "versions": [
